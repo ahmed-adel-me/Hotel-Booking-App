@@ -7,7 +7,7 @@ This project is a feature-rich hotel booking web application built with **Next.j
 ## Demo
 
 Explore the live demo of the project:
-[Demo Link](https://hotel-6ext17aq7-ahmeds-projects-4256c8e5.vercel.app)
+[Demo Link](https://hotel-app-pi.vercel.app/)
 
 ---
 
