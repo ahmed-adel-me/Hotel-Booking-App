@@ -5,9 +5,10 @@ import { getBooking, getCabin } from "@/app/_lib/data-service";
 export default async function Page({
   params,
 }: {
-  params: { reservationId: string };
+  params: Promise<{ reservationId: string }>;
 }) {
-  const reservation = await getBooking(Number(params.reservationId));
+  const { reservationId } = await params;
+  const reservation = await getBooking(Number(reservationId));
   if (!reservation) throw new Error("this reservation doesn't exist");
   const cabin = await getCabin(reservation.cabinId);
   if (!cabin) throw new Error("this reservation cabin doesn't exist");
@@ -16,7 +17,7 @@ export default async function Page({
   return (
     <div>
       <h2 className="font-semibold text-2xl text-accent-400 mb-7">
-        Edit Reservation #{params.reservationId}
+        Edit Reservation #{reservationId}
       </h2>
 
       <form
@@ -26,7 +27,7 @@ export default async function Page({
         <input
           type="hidden"
           name="bookingId"
-          defaultValue={params.reservationId}
+          defaultValue={reservationId}
         />
         <div className="space-y-2">
           <label htmlFor="numGuests">How many guests?</label>
