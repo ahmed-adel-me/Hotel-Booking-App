@@ -9,9 +9,10 @@ export const metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: { capacity?: string };
+  searchParams: Promise<{ capacity?: string }>;
 }) {
-  const filter = searchParams?.capacity ?? "all";
+  const { capacity } = await searchParams;
+  const filter = capacity ?? "all";
 
   return (
     <div>

@@ -7,17 +7,19 @@ import { Suspense } from "react";
 export async function generateMetadata({
   params,
 }: {
-  params: { cabinId: string };
+  params: Promise<{ cabinId: string }>;
 }) {
-  const { name }: any = await getCabin(params.cabinId);
+  const { cabinId } = await params;
+  const { name }: any = await getCabin(cabinId);
   return { title: `Cabin ${name}` };
 }
 export default async function Page({
   params,
 }: {
-  params: { cabinId: string };
+  params: Promise<{ cabinId: string }>;
 }) {
-  const cabin = await getCabin(params.cabinId);
+  const { cabinId } = await params;
+  const cabin = await getCabin(cabinId);
 
   if (!cabin) return;
 
